@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <span id="auth-nav"></span>
+        </div>
+        
+        <div id="flash-message" class="flash hidden"></div>
+        
+        <div id="home-page" class="page">
+            <h1>Authentication System</h1>
+            <div class="home-description">
+                <p>Secure login system with user registration and protected pages</p>
+            </div>
+            <div class="home-buttons">
+                <button onclick="showPage('login')" class="btn-primary">Login</button>
+                <button onclick="showPage('register')" class="btn-secondary">Register</button>
+            </div>
+        </div>
+        
+        <div id="login-page" class="page hidden">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+            <div class="auth-links">
+                <p>Don't have an account? <a href="#" onclick="showPage('register')">Create one here</a></p>
+            </div>
+        </div>
+        
+        <div id="register-page" class="page hidden">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <h2>Create Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit">Create Account</button>
+            </form>
+            <div class="auth-links">
+                <p>Already have an account? <a href="#" onclick="showPage('login')">Sign in here</a></p>
+            </div>
+        </div>
+        
+        <div id="dashboard-page" class="page hidden">
+            <h2>Dashboard</h2>
+            <div class="welcome-card">
+                <h3>Welcome, <span id="username-display"></span>!</h3>
+                <p>You have successfully accessed this secured page.</p>
+            </div>
+            <div class="content-card">
+                <h4>Protected Content</h4>
+                <p>This is a protected area that only authenticated users can access. You can add any secured content here such as:</p>
+                <ul>
+                    <li>User profile information</li>
+                    <li>Private documents</li>
+                    <li>Account settings</li>
+                    <li>Exclusive features</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
